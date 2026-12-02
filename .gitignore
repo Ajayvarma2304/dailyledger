@@ -9,3 +9,5 @@ dist/
 
 # Secrets
 .env
+# Database
+*.db
