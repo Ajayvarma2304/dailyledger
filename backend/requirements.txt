@@ -2,3 +2,7 @@ fastapi
 uvicorn[standard]
 python-dotenv
 sqlalchemy
+pyjwt
+bcrypt
+email-validator
+python-multipart
