@@ -3,22 +3,106 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>DailyLedger — Dashboard</title>
+  <title>DailyLedger</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Mukta:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
   <header class="topbar">
-    <span class="logo">DailyLedger</span>
+    <span class="brand">DailyLedger</span>
     <div class="topbar-right">
-      <span id="user-email" class="muted">Loading…</span>
-      <button id="logout" class="btn" type="button">Log out</button>
+      <span id="user-email" class="user-email">Loading…</span>
+      <button id="logout" class="btn ghost" type="button">Log out</button>
     </div>
   </header>
 
-  <main class="container">
-    <section class="card">
-      <h2>Welcome 👋</h2>
-      <p class="muted">You're logged in. The full dashboard comes in the next step.</p>
+  <section class="hero">
+    <div class="hero-inner">
+      <div class="hero-top">
+        <p id="hero-label" class="hero-label">Spent this month</p>
+        <label class="month-picker">
+          <span class="visually-hidden">Choose month</span>
+          <input id="month" type="month" />
+        </label>
+      </div>
+      <p id="total" class="hero-total">₹0</p>
+      <div id="ribbon" class="ribbon" aria-hidden="true"></div>
+      <ul id="legend" class="legend"></ul>
+      <p id="hero-empty" class="hero-empty" hidden>Nothing logged for this month yet.</p>
+    </div>
+  </section>
+
+  <main class="layout">
+    <section class="panel add-panel">
+      <h2>Add an expense</h2>
+      <form id="expense-form">
+        <div class="amount-field">
+          <span class="currency" aria-hidden="true">₹</span>
+          <input id="exp-amount" type="number" inputmode="decimal" step="0.01" min="0.01" placeholder="0" required aria-label="Amount in rupees" />
+        </div>
+
+        <fieldset class="field">
+          <legend>Category</legend>
+          <div class="chips">
+            <label class="chip" style="--c: var(--cat-food)"><input type="radio" name="category" value="Food" checked /><span>Food</span></label>
+            <label class="chip" style="--c: var(--cat-travel)"><input type="radio" name="category" value="Travel" /><span>Travel</span></label>
+            <label class="chip" style="--c: var(--cat-rent)"><input type="radio" name="category" value="Rent" /><span>Rent</span></label>
+            <label class="chip" style="--c: var(--cat-shopping)"><input type="radio" name="category" value="Shopping" /><span>Shopping</span></label>
+            <label class="chip" style="--c: var(--cat-bills)"><input type="radio" name="category" value="Bills" /><span>Bills</span></label>
+            <label class="chip" style="--c: var(--cat-health)"><input type="radio" name="category" value="Health" /><span>Health</span></label>
+            <label class="chip" style="--c: var(--cat-entertainment)"><input type="radio" name="category" value="Entertainment" /><span>Entertainment</span></label>
+            <label class="chip" style="--c: var(--cat-other)"><input type="radio" name="category" value="Other" /><span>Other</span></label>
+          </div>
+        </fieldset>
+
+        <div class="row">
+          <label>Note
+            <input id="exp-note" type="text" maxlength="255" placeholder="Lunch, cab, groceries…" />
+          </label>
+          <label>Date
+            <input id="exp-date" type="date" required />
+          </label>
+        </div>
+
+        <button class="btn primary block" type="submit">Add expense</button>
+        <p id="expense-message" class="message" role="status"></p>
+      </form>
+    </section>
+
+    <section class="panel bills-panel">
+      <h2>Upcoming bills</h2>
+      <ul id="bill-list" class="bill-list"></ul>
+      <p id="bill-empty" class="empty">No bills yet. Add rent, recharges or subscriptions so you see them coming.</p>
+
+      <details class="bill-add">
+        <summary>Add a bill</summary>
+        <form id="bill-form">
+          <label>Name
+            <input id="bill-name" type="text" maxlength="100" placeholder="Rent, phone recharge, Netflix…" required />
+          </label>
+          <div class="bill-fields">
+            <label>Amount (₹)
+              <input id="bill-amount" type="number" inputmode="decimal" step="0.01" min="0.01" required />
+            </label>
+            <label>Due on day
+              <input id="bill-day" type="number" min="1" max="31" placeholder="1–31" required />
+            </label>
+          </div>
+          <button class="btn primary block" type="submit">Add bill</button>
+        </form>
+      </details>
+      <p id="bill-message" class="message" role="status"></p>
+    </section>
+
+    <section class="panel expenses-panel">
+      <div class="panel-head">
+        <h2>Expenses</h2>
+        <span id="expense-count" class="muted"></span>
+      </div>
+      <ul id="expense-list" class="expense-list"></ul>
+      <p id="expense-empty" class="empty">Nothing logged for this month. Add your first expense and it will show up here.</p>
     </section>
   </main>
 

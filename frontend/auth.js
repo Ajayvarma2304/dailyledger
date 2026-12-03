@@ -3,7 +3,22 @@ if (getToken()) {
   window.location.href = "dashboard.html";
 }
 
-let mode = "login"; // "login" or "register"
+const COPY = {
+  login: {
+    title: "Welcome back",
+    subtitle: "Log in to see this month's spending.",
+    button: "Log in",
+    autocomplete: "current-password",
+  },
+  register: {
+    title: "Create your account",
+    subtitle: "All you need is an email and a password.",
+    button: "Create account",
+    autocomplete: "new-password",
+  },
+};
+
+let mode = "login";
 
 const form = document.getElementById("auth-form");
 const submitBtn = document.getElementById("submit-btn");
@@ -18,9 +33,13 @@ function showMessage(text, type = "error") {
 
 function setMode(newMode) {
   mode = newMode;
+  const copy = COPY[mode];
   tabLogin.classList.toggle("active", mode === "login");
   tabRegister.classList.toggle("active", mode === "register");
-  submitBtn.textContent = mode === "login" ? "Log in" : "Create account";
+  document.getElementById("auth-title").textContent = copy.title;
+  document.getElementById("auth-subtitle").textContent = copy.subtitle;
+  document.getElementById("password").setAttribute("autocomplete", copy.autocomplete);
+  submitBtn.textContent = copy.button;
   showMessage("");
 }
 
@@ -37,7 +56,7 @@ async function login(email, password) {
 }
 
 form.addEventListener("submit", async (event) => {
-  event.preventDefault(); // stop the browser from reloading the page
+  event.preventDefault();
   const email = document.getElementById("email").value.trim();
   const password = document.getElementById("password").value;
 
@@ -47,7 +66,7 @@ form.addEventListener("submit", async (event) => {
     if (mode === "register") {
       await api("/auth/register", { method: "POST", body: { email, password } });
     }
-    await login(email, password); // after sign-up, log in automatically
+    await login(email, password);
   } catch (err) {
     showMessage(err.message);
   } finally {

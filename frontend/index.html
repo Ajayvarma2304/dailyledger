@@ -3,29 +3,50 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>DailyLedger — Sign in</title>
+  <title>DailyLedger — Log in</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Mukta:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body class="auth-page">
-  <main class="card auth-card">
-    <h1 class="logo">DailyLedger</h1>
-    <p class="muted">Track expenses. Never miss a bill.</p>
-
-    <div class="tabs">
-      <button id="tab-login" class="tab active" type="button">Log in</button>
-      <button id="tab-register" class="tab" type="button">Sign up</button>
+  <aside class="auth-brand">
+    <span class="brand">DailyLedger</span>
+    <div class="auth-pitch">
+      <h1>Know where every rupee went.</h1>
+      <p>Log what you spend in a few taps, see your month at a glance, and get a heads-up before rent, recharge or subscriptions are due.</p>
     </div>
+    <div class="ribbon" aria-hidden="true">
+      <span style="flex: 38; background: var(--cat-rent)"></span>
+      <span style="flex: 22; background: var(--cat-food)"></span>
+      <span style="flex: 18; background: var(--cat-travel)"></span>
+      <span style="flex: 12; background: var(--cat-bills)"></span>
+      <span style="flex: 10; background: var(--cat-shopping)"></span>
+    </div>
+  </aside>
 
-    <form id="auth-form">
-      <label>Email
-        <input id="email" type="email" required autocomplete="email" />
-      </label>
-      <label>Password
-        <input id="password" type="password" required minlength="8" maxlength="72" autocomplete="current-password" />
-      </label>
-      <button id="submit-btn" class="btn primary" type="submit">Log in</button>
-      <p id="message" class="message" role="alert"></p>
-    </form>
+  <main class="auth-main">
+    <div class="auth-box">
+      <h2 id="auth-title">Welcome back</h2>
+      <p id="auth-subtitle" class="muted">Log in to see this month's spending.</p>
+
+      <div class="segmented">
+        <button id="tab-login" class="tab active" type="button">Log in</button>
+        <button id="tab-register" class="tab" type="button">Sign up</button>
+      </div>
+
+      <form id="auth-form">
+        <label>Email
+          <input id="email" type="email" required autocomplete="email" />
+        </label>
+        <label>Password
+          <input id="password" type="password" required minlength="8" maxlength="72" autocomplete="current-password" />
+          <span class="hint">At least 8 characters</span>
+        </label>
+        <button id="submit-btn" class="btn primary block" type="submit">Log in</button>
+        <p id="message" class="message" role="alert"></p>
+      </form>
+    </div>
   </main>
 
   <script src="config.js"></script>
