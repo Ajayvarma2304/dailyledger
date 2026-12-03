@@ -6,3 +6,4 @@ pyjwt
 bcrypt
 email-validator
 python-multipart
+psycopg2-binary
