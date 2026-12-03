@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DailyLedger — Sign in</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="auth-page">
+  <main class="card auth-card">
+    <h1 class="logo">DailyLedger</h1>
+    <p class="muted">Track expenses. Never miss a bill.</p>
+
+    <div class="tabs">
+      <button id="tab-login" class="tab active" type="button">Log in</button>
+      <button id="tab-register" class="tab" type="button">Sign up</button>
+    </div>
+
+    <form id="auth-form">
+      <label>Email
+        <input id="email" type="email" required autocomplete="email" />
+      </label>
+      <label>Password
+        <input id="password" type="password" required minlength="8" maxlength="72" autocomplete="current-password" />
+      </label>
+      <button id="submit-btn" class="btn primary" type="submit">Log in</button>
+      <p id="message" class="message" role="alert"></p>
+    </form>
+  </main>
+
+  <script src="config.js"></script>
+  <script src="api.js"></script>
+  <script src="auth.js"></script>
+</body>
+</html>
