@@ -8,9 +8,11 @@ load_dotenv()  # reads backend/.env locally; on Render, env vars come from the d
 
 DATABASE_URL = os.getenv("DATABASE_URL", "sqlite:///./dailyledger.db")
 
-# Some hosts give "postgres://..." but SQLAlchemy needs "postgresql://..."
+# Always use the modern psycopg (v3) driver for PostgreSQL, whatever the URL looks like
 if DATABASE_URL.startswith("postgres://"):
-    DATABASE_URL = DATABASE_URL.replace("postgres://", "postgresql://", 1)
+    DATABASE_URL = DATABASE_URL.replace("postgres://", "postgresql+psycopg://", 1)
+elif DATABASE_URL.startswith("postgresql://"):
+    DATABASE_URL = DATABASE_URL.replace("postgresql://", "postgresql+psycopg://", 1)
 
 is_sqlite = DATABASE_URL.startswith("sqlite")
 
